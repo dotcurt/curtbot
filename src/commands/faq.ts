@@ -6,7 +6,7 @@
  * are dotcurt's own, stated plainly: one author, no outside consumer yet.
  */
 import type { SlashCommand } from './types';
-import { OCHRE } from './curt';
+import { OCHRE } from './tokens';
 
 const faq: SlashCommand = {
 	name: 'faq',

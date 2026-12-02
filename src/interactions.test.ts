@@ -2,29 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { handleInteraction, type Env } from './interactions';
 import { COMMANDS } from './commands';
 import worker from './index';
+import { makeKeypair, signHex, type TestKeys } from './test-helpers';
 
-const enc = new TextEncoder();
-
-function toHex(buf: ArrayBuffer): string {
-	return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function makeKeys(): Promise<{ priv: CryptoKey; pubHex: string }> {
-	const kp = (await crypto.subtle.generateKey(
-		{ name: 'Ed25519' },
-		true,
-		['sign', 'verify'],
-	)) as CryptoKeyPair;
-	return {
-		priv: kp.privateKey,
-		pubHex: toHex((await crypto.subtle.exportKey('raw', kp.publicKey)) as ArrayBuffer),
-	};
-}
-
-let keys: Awaited<ReturnType<typeof makeKeys>>;
+let keys: TestKeys;
 
 beforeEach(async () => {
-	keys = await makeKeys();
+	keys = await makeKeypair();
 });
 
 interface CallOpts {
@@ -37,9 +20,7 @@ async function call(body: string, opts: CallOpts = {}): Promise<Response> {
 	const ts = opts.staleTs ?? String(Math.floor(Date.now() / 1000));
 	const headers: Record<string, string> = {};
 	if (!opts.dropHeaders) {
-		headers['X-Signature-Ed25519'] = toHex(
-			await crypto.subtle.sign({ name: 'Ed25519' }, keys.priv, enc.encode(ts + body)),
-		);
+		headers['X-Signature-Ed25519'] = await signHex(keys.priv, ts, body);
 		headers['X-Signature-Timestamp'] = ts;
 	}
 	const request = new Request('https://curtbot.example/api/discord/interactions', {
@@ -106,9 +87,7 @@ describe('POST /api/discord/interactions', () => {
 		const request = new Request('https://curtbot.example/api/discord/interactions', {
 			method: 'POST',
 			headers: {
-				'X-Signature-Ed25519': toHex(
-					await crypto.subtle.sign({ name: 'Ed25519' }, keys.priv, enc.encode(now + body)),
-				),
+				'X-Signature-Ed25519': await signHex(keys.priv, now, body),
 				'X-Signature-Timestamp': '1000000000',
 			},
 			body,

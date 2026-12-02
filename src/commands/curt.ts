@@ -3,9 +3,8 @@
  *
  * Copy sourced from dot_curt README.md and dotcurt.org (2026-12-02 clone).
  */
+import { OCHRE } from './tokens';
 import type { SlashCommand } from './types';
-
-export const OCHRE = 0x8a6a00; // dotcurt.org --ochre-700
 
 const curt: SlashCommand = {
 	name: 'curt',

@@ -4,7 +4,7 @@
  * Copy sourced from dotcurt.org/adopt/ and dot_curt README.md (2026-12-02).
  */
 import type { SlashCommand } from './types';
-import { OCHRE } from './curt';
+import { OCHRE } from './tokens';
 
 const adopt: SlashCommand = {
 	name: 'adopt',

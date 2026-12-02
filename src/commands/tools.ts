@@ -7,7 +7,7 @@
  * "What it does" lines follow dot_curt README.md / CAPABILITIES.md phrasing.
  */
 import type { SlashCommand } from './types';
-import { OCHRE } from './curt';
+import { OCHRE } from './tokens';
 
 const NPM = 'https://www.npmjs.com/package/';
 

@@ -1,21 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { verifyInteraction } from './verify';
+import { makeKeypair, signHex } from './test-helpers';
 
 const enc = new TextEncoder();
-
-function toHex(buf: ArrayBuffer): string {
-	return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function makeKeypair(): Promise<{ priv: CryptoKey; pubHex: string }> {
-	const kp = (await crypto.subtle.generateKey(
-		{ name: 'Ed25519' },
-		true,
-		['sign', 'verify'],
-	)) as CryptoKeyPair;
-	const raw = (await crypto.subtle.exportKey('raw', kp.publicKey)) as ArrayBuffer;
-	return { priv: kp.privateKey, pubHex: toHex(raw) };
-}
 
 async function signedRequest(
 	body: string,
@@ -25,8 +12,7 @@ async function signedRequest(
 	const ts = opts.ts ?? '1733000000';
 	const headers: Record<string, string> = {};
 	if (!opts.dropHeaders) {
-		const sig = await crypto.subtle.sign({ name: 'Ed25519' }, keys.priv, enc.encode(ts + body));
-		headers['X-Signature-Ed25519'] = opts.tamper ? 'ff'.repeat(64) : toHex(sig);
+		headers['X-Signature-Ed25519'] = opts.tamper ? 'ff'.repeat(64) : await signHex(keys.priv, ts, body);
 		headers['X-Signature-Timestamp'] = ts;
 	}
 	return new Request('https://curtbot.example/api/discord/interactions', {
