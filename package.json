@@ -10,6 +10,6 @@
     "deploy": "echo \"placeholder — deploy job lands in a later task\""
   },
   "devDependencies": {
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
