@@ -1,0 +1,15 @@
+{
+  "name": "curtbot",
+  "version": "0.1.0",
+  "description": "Discord bot for the dotcurt Discord — .curt format slash commands",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "deploy": "echo \"placeholder — deploy job lands in a later task\""
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}
