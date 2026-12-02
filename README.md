@@ -17,10 +17,10 @@ message-content intent, no external calls at invoke time.
    scope.
 3. Set the repo secrets (GitHub): `CLOUDFLARE_API_TOKEN`,
    `CLOUDFLARE_ACCOUNT_ID`.
-4. Set the Worker secrets (once, via `wrangler secret put`): `DISCORD_TOKEN`,
-   `DISCORD_PUBLIC_KEY` (`DISCORD_APPLICATION_ID`, `DISCORD_GUILD_ID` are
-   env vars for `npm run register` only — the Worker itself only reads
-   `DISCORD_PUBLIC_KEY`).
+4. Set the Worker secret (once, via `wrangler secret put`): `DISCORD_PUBLIC_KEY`
+   — the only secret the Worker reads at runtime. `DISCORD_APPLICATION_ID`,
+   `DISCORD_GUILD_ID`, and `DISCORD_TOKEN` are env vars for `npm run register`
+   only (local, at registration time — never a Worker secret).
 5. Register the slash commands (after the env vars exist locally):
 
 ```

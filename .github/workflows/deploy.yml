@@ -7,8 +7,8 @@ name: Deploy
 # Requires repo secrets:
 #   CLOUDFLARE_API_TOKEN  — token with Workers Scripts:Edit
 #   CLOUDFLARE_ACCOUNT_ID — the account that owns the curtbot Worker
-# Worker secrets (set once via `wrangler secret put`; not repo secrets):
-#   DISCORD_TOKEN, DISCORD_PUBLIC_KEY
+# Worker secret (set once via `wrangler secret put`; not a repo secret):
+#   DISCORD_PUBLIC_KEY — the only secret the Worker reads at runtime
 on:
   push:
     branches: [main]
