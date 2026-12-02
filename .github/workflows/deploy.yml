@@ -27,6 +27,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # No PR CI in this repo — the deploy workflow is the only automated
+      # verification point, so typecheck + tests gate every deploy.
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
       - name: Deploy to Cloudflare Workers
         run: npx wrangler deploy
         env:
