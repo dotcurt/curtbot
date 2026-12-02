@@ -1,0 +1,4 @@
+# DISCORD_PUBLIC_KEY in wrangler.jsonc is the app PUBLIC key (Ed25519
+# signature-verification material, publishable by design) — gitleaks
+# discord-api-token rule false-positives on the 64-hex shape. Verified FP.
+wrangler.jsonc:discord-api-token:11

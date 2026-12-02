@@ -1,9 +1,13 @@
 {
-	// .curtbot — zero-process Worker answering Discord's signed requests at
+	// .curtbot � zero-process Worker answering Discord's signed requests at
 	// /api/discord/interactions.
 	"name": "curtbot",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-11-20",
-	// DISCORD_PUBLIC_KEY is a Worker secret (`wrangler secret put`), not a
-	// file binding — no vars/KV/D1 bindings needed.
+	// DISCORD_PUBLIC_KEY is the app's PUBLIC key � signature-verification
+	// material, publishable by design � shipped as a plain var so deploys
+	// need nothing outside GitHub Actions. No secret bindings needed.
+	"vars": {
+		"DISCORD_PUBLIC_KEY": "6cb62abb31d21b5d69d84a89dac74d02d6180b864fbf7526a4ba0c79c42b4739"
+	}
 }
