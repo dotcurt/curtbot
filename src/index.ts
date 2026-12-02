@@ -1,6 +1,10 @@
 /**
  * .curtbot Worker entry point — one POST route: /api/discord/interactions.
  * Zero processes: the Worker only ever answers Discord's signed requests.
+ *
+ * The scheduled handler is the presence backstop: every 5 minutes it nudges
+ * the GatewayPresence Durable Object, which holds the gateway WebSocket that
+ * keeps .curtBot Online in the member list. Commands never touch it.
  */
 import { handleInteraction, type Env } from './interactions';
 
@@ -12,6 +16,13 @@ export default {
 		}
 		return handleInteraction(request, env);
 	},
+	async scheduled(_controller: ScheduledController, env: Env, _ctx: ExecutionContext): Promise<void> {
+		if (!env.GATEWAY) return;
+		const id = env.GATEWAY.idFromName('presence');
+		await env.GATEWAY.get(id).fetch('https://presence/ensure');
+	},
 };
 
+export { GatewayPresence } from './gateway';
 export type { Env };
+
