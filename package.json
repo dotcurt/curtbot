@@ -6,10 +6,12 @@
   "license": "MIT",
   "main": "src/index.ts",
   "scripts": {
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "deploy": "echo \"placeholder — deploy job lands in a later task\""
   },
   "devDependencies": {
+    "typescript": "^7.0.2",
     "vitest": "^3.0.0"
   }
 }
