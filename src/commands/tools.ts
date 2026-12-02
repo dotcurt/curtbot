@@ -6,7 +6,7 @@
  * curt-openwith is a desktop viewer, not an npm package — GitHub link only.
  * "What it does" lines follow dot_curt README.md / CAPABILITIES.md phrasing.
  */
-import type { SlashCommand } from './types';
+import { commandMeta, type SlashCommand } from './types';
 import { OCHRE } from './tokens';
 
 const NPM = 'https://www.npmjs.com/package/';
@@ -32,8 +32,7 @@ const TOOLS: { name: string; what: string; link: string }[] = [
 ];
 
 const tools: SlashCommand = {
-	name: 'tools',
-	description: 'Converter directory — npm/PyPI packages that read or write .curt',
+	...commandMeta('tools'),
 	response: {
 		type: 4,
 		data: {

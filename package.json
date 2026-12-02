@@ -8,10 +8,12 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "deploy": "echo \"placeholder — deploy job lands in a later task\""
+    "register": "node scripts/register.mjs",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "wrangler": "^4.170.0"
   }
 }

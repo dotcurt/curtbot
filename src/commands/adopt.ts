@@ -3,12 +3,11 @@
  *
  * Copy sourced from dotcurt.org/adopt/ and dot_curt README.md (2026-12-02).
  */
-import type { SlashCommand } from './types';
+import { commandMeta, type SlashCommand } from './types';
 import { OCHRE } from './tokens';
 
 const adopt: SlashCommand = {
-	name: 'adopt',
-	description: 'How to adopt .curt in your app — docs, library, conformance',
+	...commandMeta('adopt'),
 	response: {
 		type: 4,
 		data: {
