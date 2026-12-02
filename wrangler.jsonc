@@ -24,4 +24,11 @@
 	"triggers": {
 		"crons": ["*/5 * * * *"]
 	}
+,
+	// Presence keep-alive: free-plan DOs must be SQLite-backed (new_sqlite_classes).
+	"durable_objects": {
+		"bindings": [{ "name": "GATEWAY", "class_name": "GatewayPresence" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["GatewayPresence"] }],
+	"triggers": { "crons": ["*/5 * * * *"] }
 }
