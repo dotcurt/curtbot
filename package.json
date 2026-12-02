@@ -6,10 +6,14 @@
   "license": "MIT",
   "main": "src/index.ts",
   "scripts": {
-    "test": "vitest run --passWithNoTests",
-    "deploy": "echo \"placeholder — deploy job lands in a later task\""
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "register": "node scripts/register.mjs",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "vitest": "^3.0.0"
+    "typescript": "^7.0.2",
+    "vitest": "^3.0.0",
+    "wrangler": "^4.170.0"
   }
 }

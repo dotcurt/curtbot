@@ -1,0 +1,9 @@
+{
+	// .curtbot — zero-process Worker answering Discord's signed requests at
+	// /api/discord/interactions.
+	"name": "curtbot",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-20",
+	// DISCORD_PUBLIC_KEY is a Worker secret (`wrangler secret put`), not a
+	// file binding — no vars/KV/D1 bindings needed.
+}
