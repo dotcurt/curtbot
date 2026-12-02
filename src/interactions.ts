@@ -9,6 +9,14 @@ import { verifyInteraction } from './verify';
 
 export interface Env {
 	DISCORD_PUBLIC_KEY?: string;
+	/**
+	 * Bot token — the one real Worker secret (wrangler secret put
+	 * DISCORD_TOKEN). Read only by the GatewayPresence Durable Object for
+	 * its gateway IDENTIFY; commands never use it.
+	 */
+	DISCORD_TOKEN?: string;
+	/** Durable Object binding for the presence keep-alive (wrangler.jsonc). */
+	GATEWAY?: DurableObjectNamespace;
 }
 
 interface InteractionPayload {
