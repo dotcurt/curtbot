@@ -1,0 +1,34 @@
+name: Deploy
+
+# curtbot deploys from GitHub: `wrangler deploy` straight to the Worker.
+# Wrangler is vendored as a devDependency (installed by npm ci) — the same
+# fix as humannewell-site, where wrangler-action@v3's internal pnpm install
+# fails cold. Deploys only from main; merge is Jordan-gated.
+# Requires repo secrets:
+#   CLOUDFLARE_API_TOKEN  — token with Workers Scripts:Edit
+#   CLOUDFLARE_ACCOUNT_ID — the account that owns the curtbot Worker
+# Worker secrets (set once via `wrangler secret put`; not repo secrets):
+#   DISCORD_TOKEN, DISCORD_PUBLIC_KEY
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Deploy to Cloudflare Workers
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

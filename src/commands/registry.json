@@ -1,0 +1,18 @@
+[
+	{
+		"name": "curt",
+		"description": "What the .curt conversation format is"
+	},
+	{
+		"name": "tools",
+		"description": "Converter directory — npm/PyPI packages that read or write .curt"
+	},
+	{
+		"name": "adopt",
+		"description": "How to adopt .curt in your app — docs, library, conformance"
+	},
+	{
+		"name": "faq",
+		"description": "FAQ — privacy, why not vendor logs, honest status"
+	}
+]

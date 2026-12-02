@@ -5,12 +5,11 @@
  * dotcurt.org/privacy, dotcurt.org/adopt) — nothing invented. Status caveats
  * are dotcurt's own, stated plainly: one author, no outside consumer yet.
  */
-import type { SlashCommand } from './types';
+import { commandMeta, type SlashCommand } from './types';
 import { OCHRE } from './tokens';
 
 const faq: SlashCommand = {
-	name: 'faq',
-	description: 'FAQ — privacy, why not vendor logs, honest status',
+	...commandMeta('faq'),
 	response: {
 		type: 4,
 		data: {

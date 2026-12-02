@@ -4,11 +4,10 @@
  * Copy sourced from dot_curt README.md and dotcurt.org (2026-12-02 clone).
  */
 import { OCHRE } from './tokens';
-import type { SlashCommand } from './types';
+import { commandMeta, type SlashCommand } from './types';
 
 const curt: SlashCommand = {
-	name: 'curt',
-	description: 'What the .curt conversation format is',
+	...commandMeta('curt'),
 	response: {
 		type: 4,
 		data: {
