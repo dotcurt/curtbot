@@ -69,8 +69,16 @@ export class GatewayPresence {
 
 	/** Cron backstop: connect if there is no live socket and no recent fatal. */
 	async ensure(): Promise<void> {
-		if (this.ctx.getWebSockets().length > 0) return;
 		const session = await this.getSession();
+		// A persisted awaitingAck means the last heartbeat never got its ACK:
+		// the socket is dead even if it still counts in getWebSockets() (silent
+		// death delivers no close event). Force-close and reconnect.
+		if (session.awaitingAck) {
+			for (const ws of this.ctx.getWebSockets()) {
+				try { ws.close(4000, 'stale: unacked heartbeat'); } catch { /* already closed */ }
+			}
+		}
+		if (this.ctx.getWebSockets().length > 0) return;
 		if (session.lastFatalAt !== null && Date.now() - session.lastFatalAt < FATAL_COOLDOWN_MS) {
 			return;
 		}
@@ -139,7 +147,13 @@ export class GatewayPresence {
 			try { ws.close(4000, 'missed ack'); } catch { /* already closed */ }
 			return;
 		}
-		await this.sendHeartbeat(ws, session);
+		try {
+			await this.sendHeartbeat(ws, session);
+		} catch {
+			// Socket died without a close event — close it so the reconnect
+			// path (webSocketClose / cron ensure) takes over.
+			try { ws.close(4000, 'send failed'); } catch { /* already closed */ }
+		}
 	}
 
 	async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
