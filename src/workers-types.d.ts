@@ -8,14 +8,12 @@ declare interface DurableObjectStorage {
 	get<T>(key: string): Promise<T | undefined>;
 	put(key: string, value: unknown): Promise<void>;
 	deleteAll(): Promise<void>;
+	setAlarm(time: number | Date): Promise<void>;
+	getAlarm(): Promise<number | null>;
 }
 
 declare interface DurableObjectState {
 	storage: DurableObjectStorage;
-	acceptWebSocket(ws: WebSocket): void;
-	getWebSockets(): WebSocket[];
-	setAlarm(time: number | Date): Promise<void>;
-	getAlarm(): Promise<number | null>;
 }
 
 declare interface DurableObjectId {
